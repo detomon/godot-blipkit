@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://05bcdj2llb"]
 
-[ext_resource type="Script" uid="uid://b448b0biu8jcq" path="res://addons/detomon.blipkit/instrument_editor/instrument_editor.gd" id="1_xcert"]
-[ext_resource type="Texture2D" uid="uid://cotk01gdr6i81" path="res://addons/detomon.blipkit/icons/adsr.svg" id="2_8033x"]
-[ext_resource type="Script" uid="uid://chy5573r6p5x0" path="res://addons/detomon.blipkit/instrument_editor/sequence_editor.gd" id="2_du3wa"]
-[ext_resource type="Texture2D" uid="uid://c57neri0443oh" path="res://addons/detomon.blipkit/icons/blipkit_waveform.svg" id="2_twjqc"]
-[ext_resource type="Script" uid="uid://c51dlrycbpk4f" path="res://addons/detomon.blipkit/instrument_editor/envelope_editor.gd" id="5_twjqc"]
+[ext_resource type="Script" uid="uid://b448b0biu8jcq" path="res://addons/detomon.blipkit/gui/instrument_editor/instrument_editor.gd" id="1_g0dqy"]
+[ext_resource type="Texture2D" uid="uid://c57neri0443oh" path="res://addons/detomon.blipkit/icons/blipkit_waveform.svg" id="2_3rgeo"]
+[ext_resource type="Texture2D" uid="uid://cotk01gdr6i81" path="res://addons/detomon.blipkit/icons/adsr.svg" id="3_sfki4"]
+[ext_resource type="Script" uid="uid://chy5573r6p5x0" path="res://addons/detomon.blipkit/gui/sequence_editor.gd" id="4_g0dqy"]
+[ext_resource type="Script" uid="uid://c51dlrycbpk4f" path="res://addons/detomon.blipkit/gui/envelope_editor.gd" id="5_3rgeo"]
+[ext_resource type="Script" uid="uid://d3fv8aeb3ki5u" path="res://addons/detomon.blipkit/gui/grid_view.gd" id="6_3rgeo"]
 
-[sub_resource type="DPITexture" id="DPITexture_8033x"]
+[sub_resource type="DPITexture" id="DPITexture_3rgeo"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#ff5d5d\" d=\"M2 1v8.586l1.293-1.293a1 1 0 0 1 1.414 0L7 10.587l2.293-2.293a1 1 0 0 1 1.414 0L13 10.586l1-1V6H9V1H2zm8 0v4h4zm-6 9.414-2 2V15h12v-2.586l-.293.293a1 1 0 0 1-1.414 0L10 10.414l-2.293 2.293a1 1 0 0 1-1.414 0L4 10.414z\"/></svg>
 "
 
@@ -19,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-script = ExtResource("1_xcert")
+script = ExtResource("1_g0dqy")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=518655619]
 layout_mode = 2
@@ -32,16 +33,16 @@ layout_mode = 2
 selected = 0
 item_count = 4
 popup/item_0/text = "Volume"
-popup/item_0/icon = ExtResource("2_twjqc")
+popup/item_0/icon = ExtResource("2_3rgeo")
 popup/item_0/id = 0
 popup/item_1/text = "Panning"
-popup/item_1/icon = ExtResource("2_twjqc")
+popup/item_1/icon = ExtResource("2_3rgeo")
 popup/item_1/id = 1
 popup/item_2/text = "Pitch"
-popup/item_2/icon = ExtResource("2_twjqc")
+popup/item_2/icon = ExtResource("2_3rgeo")
 popup/item_2/id = 2
 popup/item_3/text = "Duty Cycle"
-popup/item_3/icon = ExtResource("2_twjqc")
+popup/item_3/icon = ExtResource("2_3rgeo")
 popup/item_3/id = 3
 
 [node name="ModeButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1892779112]
@@ -50,7 +51,7 @@ layout_mode = 2
 tooltip_text = "Toggle Discrete Mode"
 theme_type_variation = &"FlatButton"
 toggle_mode = true
-icon = SubResource("DPITexture_8033x")
+icon = SubResource("DPITexture_3rgeo")
 
 [node name="VSeparator" type="VSeparator" parent="VBoxContainer/HBoxContainer" unique_id=1650603845]
 layout_mode = 2
@@ -61,7 +62,7 @@ layout_mode = 2
 tooltip_text = "Sequence Length"
 min_value = 1.0
 max_value = 64.0
-value = 32.0
+value = 16.0
 
 [node name="VSeparator2" type="VSeparator" parent="VBoxContainer/HBoxContainer" unique_id=442104091]
 layout_mode = 2
@@ -72,8 +73,7 @@ layout_mode = 2
 tooltip_text = "Toggle Loop Range"
 theme_type_variation = &"FlatButton"
 toggle_mode = true
-button_pressed = true
-icon = SubResource("DPITexture_8033x")
+icon = SubResource("DPITexture_3rgeo")
 
 [node name="VSeparator3" type="VSeparator" parent="VBoxContainer/HBoxContainer" unique_id=1008437066]
 layout_mode = 2
@@ -84,7 +84,7 @@ layout_mode = 2
 tooltip_text = "Toggle Grid Snap"
 theme_type_variation = &"FlatButton"
 toggle_mode = true
-icon = SubResource("DPITexture_8033x")
+icon = SubResource("DPITexture_3rgeo")
 
 [node name="SnapValue" type="EditorSpinSlider" parent="VBoxContainer/HBoxContainer" unique_id=1355979194]
 unique_name_in_owner = true
@@ -92,7 +92,7 @@ visible = false
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 min_value = 2.0
-value = 2.0
+value = 8.0
 
 [node name="Spacer" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=2060776429]
 layout_mode = 2
@@ -104,32 +104,44 @@ size_flags_horizontal = 0
 text = "Presets"
 item_count = 1
 popup/item_0/text = "ADSR…"
-popup/item_0/icon = ExtResource("2_8033x")
+popup/item_0/icon = ExtResource("3_sfki4")
 popup/item_0/id = 0
 
 [node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=218753435]
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="GridView" type="Control" parent="VBoxContainer/PanelContainer" unique_id=2035113830]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("6_3rgeo")
+columns = 16
+
 [node name="SequenceEditor" type="Control" parent="VBoxContainer/PanelContainer" unique_id=937663553]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
-script = ExtResource("2_du3wa")
-values = PackedFloat32Array(0, 0.19509032, 0.38268343, 0.55557024, 0.70710677, 0.8314696, 0.9238795, 0.98078525, 1, 0.98078525, 0.9238795, 0.8314696, 0.70710677, 0.55557024, 0.38268343, 0.19509032, 1.2246469e-16, -0.19509032, -0.38268343, -0.55557024, -0.70710677, -0.8314696, -0.9238795, -0.98078525, -1, -0.98078525, -0.9238795, -0.8314696, -0.70710677, -0.55557024, -0.38268343, -0.19509032)
+script = ExtResource("4_g0dqy")
+values = PackedVector2Array(0, 0, 1, 0.38268343, 1, 0.70710677, 1, 0.9238795, 1, 1, 1, 0.9238795, 1, 0.70710677, 1, 0.38268343, 1, 1.2246469e-16, 1, -0.38268343, 1, -0.70710677, 1, -0.9238795, 1, -1, 1, -0.9238795, 1, -0.70710677, 1, -0.38268343)
+range_enabled = false
 
 [node name="EnvelopeEditor" type="Control" parent="VBoxContainer/PanelContainer" unique_id=443256284]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-script = ExtResource("5_twjqc")
-show_range = false
-values = PackedVector2Array(0, 0, 1, 0.19509032, 1, 0.38268343, 1, 0.55557024, 1, 0.70710677, 1, 0.8314696, 1, 0.9238795, 1, 0.98078525, 1, 1, 1, 0.98078525, 1, 0.9238795, 1, 0.8314696, 1, 0.70710677, 1, 0.55557024, 1, 0.38268343, 1, 0.19509032, 1, 1.2246469e-16, 1, -0.19509032, 1, -0.38268343, 1, -0.55557024, 1, -0.70710677, 1, -0.8314696, 1, -0.9238795, 1, -0.98078525, 1, -1, 1, -0.98078525, 1, -0.9238795, 1, -0.8314696, 1, -0.70710677, 1, -0.55557024, 1, -0.38268343, 1, -0.19509032)
+script = ExtResource("5_3rgeo")
+values = PackedVector2Array(0, 0, 1, 0.38268343, 1, 0.70710677, 1, 0.9238795, 1, 1, 1, 0.9238795, 1, 0.70710677, 1, 0.38268343, 1, 1.2246469e-16, 1, -0.38268343, 1, -0.70710677, 1, -0.9238795, 1, -1, 1, -0.9238795, 1, -0.70710677, 1, -0.38268343)
+range_enabled = false
 
+[connection signal="item_selected" from="VBoxContainer/HBoxContainer/SequenceOptions" to="." method="_on_sequence_options_item_selected"]
+[connection signal="toggled" from="VBoxContainer/HBoxContainer/ModeButton" to="." method="_on_mode_button_toggled"]
 [connection signal="value_changed" from="VBoxContainer/HBoxContainer/SequenceLength" to="." method="_on_sequence_length_value_changed"]
 [connection signal="toggled" from="VBoxContainer/HBoxContainer/LoopButton" to="." method="_on_loop_button_toggled"]
 [connection signal="toggled" from="VBoxContainer/HBoxContainer/SnapButton" to="." method="_on_snap_button_toggled"]
+[connection signal="value_changed" from="VBoxContainer/HBoxContainer/SnapValue" to="." method="_on_snap_value_value_changed"]
+[connection signal="resized" from="VBoxContainer/PanelContainer/GridView" to="VBoxContainer/PanelContainer/GridView" method="_on_resized"]
 [connection signal="range_changed" from="VBoxContainer/PanelContainer/SequenceEditor" to="." method="_on_sequence_editor_range_changed"]
 [connection signal="resized" from="VBoxContainer/PanelContainer/SequenceEditor" to="VBoxContainer/PanelContainer/SequenceEditor" method="_on_resized"]
 [connection signal="values_changed" from="VBoxContainer/PanelContainer/SequenceEditor" to="." method="_on_sequence_editor_values_changed"]
